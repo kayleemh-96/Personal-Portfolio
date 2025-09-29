@@ -1,0 +1,115 @@
+
+:root{
+  /* palette */
+  --paper:   #f8f1e4;   
+  --ink:     #22583a;   
+  --muted:   #6b5b4d;   
+  --line:    #e6d8c6;   
+  --forest:  #2f6d46;  
+  --moss:    #97b27f;   
+  --sun:     #e6a84a;   
+  --char:    #ffdd7d;   
+  --radius:  10px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+
+.app{
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+
+ 
+  background-image: radial-gradient(rgba(0,0,0,.025) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+
+.app :where(a, a:visited, a:hover, a:active){
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.app img{ max-width:100%; display:block; }
+
+/* type */
+.app h1,h2,h3{
+  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0 0 .55rem;
+  letter-spacing: .2px;
+}
+.app h1{ font-size: clamp(1.9rem, 2.2vw + 1rem, 2.5rem); }
+.app p{ color: var(--muted); margin: .3rem 0 .9rem; }
+
+/* layout */
+.app section{ padding: 16px 0; }
+.app .container{ max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+/* navbar – flat, warm */
+.app .nav{
+  position: sticky; top: 0; z-index: 10;
+  background: #fffaf0;
+  border-bottom: 1px solid var(--line);
+}
+.app .nav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  gap: 16px; padding: 12px 16px; min-height: 72px;
+}
+.app .brand{ display:flex; align-items:center; gap:10px; font-weight:800; }
+.app .brand span{ font-size: 1.18rem; }
+
+
+/* nav links – understated with moss pill on active */
+.app .links{ display:flex; gap:18px; flex-wrap:wrap; }
+.app .link{
+  padding: 8px 10px; border-radius: var(--radius);
+  font-weight: 600; transition: background .15s ease, color .15s ease;
+}
+.app .link:hover{ color: var(--forest); background: rgba(151,178,127,.16); }
+.app .link.active{ color: #0f291a; background: rgba(151,178,127,.28); }
+
+/* panels & cards – crisp paper with warm edge */
+.app .panel, .app .card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.app .grid{ display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); }
+
+/* gentle card hover */
+.app .card{ transition: transform .1s ease; }
+.app .card:hover{ transform: translateY(-2px); }
+
+/* buttons – forest outline; charcoal solid alt */
+.app .btn{
+  display:inline-block; padding:10px 14px;
+  border-radius: var(--radius);
+  border:2px solid var(--forest);
+  color: var(--forest); background: transparent;
+  font-weight: 700; transition: background .15s ease, color .15s ease, transform .1s ease, box-shadow .15s ease;
+}
+.app .btn:hover{ background: var(--forest); color:#fff; transform: translateY(-1px); }
+.app .btn:active{ transform: translateY(0); }
+.app .btn.alt{ background: var(--char); border-color: var(--char); color:#fff; }
+
+/* quote callout – warm paper & forest bar */
+.app .quote{
+  margin-top: 1rem; padding: .9rem 1rem;
+  border-left: 5px solid var(--forest);
+  background: #fffdf7;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-style: italic; color: var(--muted);
+}
+
+/* footer */
+.app footer.footer{
+  border-top:1px solid var(--line);
+  padding: 18px 16px; text-align:center; color: var(--muted);
+  background:#fff;
+}
+
+
+.app .hero{ background:#fffaf2; }
